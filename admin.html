@@ -13,50 +13,22 @@
 <body>
 
   <div class="dashboard-layout">
-    <!-- Sidebar -->
-    <aside class="sidebar" id="dashboard-sidebar">
-      <a href="index.html" class="brand">
-        <div class="brand-mark">💧</div>
-        <span>Standec Water <small>Admin Hub</small></span>
-      </a>
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-  <a href="index.html" class="brand-logo" style="color: #fff;">
-    <span class="brand-mark" style="background: rgba(255,255,255,0.16);">S</span>
-    <span>Standec Water</span>
-  </a>
-  <button type="button" class="sidebar-close-btn" id="close-sidebar-btn" aria-label="Close menu">&times;</button>
-</div>
-      <ul class="sidebar-nav">
-        <li>
-          <button type="button" class="sidebar-btn active" data-tab="activities">
-            🏭 Factory Activities
-          </button>
-        </li>
-        <li>
-          <button type="button" class="sidebar-btn" data-tab="orders">
-            🚚 Manage Orders
-          </button>
-        </li>
-        <li>
-          <button type="button" class="sidebar-btn" data-tab="distributors">
-            👥 Distributors
-          </button>
-        </li>
-        <li>
-          <a href="activities.html" class="sidebar-btn">🌐 Public Feed</a>
-        </li>
-      </ul>
+ <header class="site-header admin-topbar">
+  <div class="header-inner">
+    <a href="index.html" class="brand-logo">
+      <span class="brand-mark">S</span>
+      <span>Standec Water</span>
+    </a>
 
-      <div class="sidebar-footer">
-        <div class="sidebar-user">
-          <strong id="admin-sidebar-name">Admin</strong>
-          <span>Factory Administrator</span>
-        </div>
-        <button type="button" id="admin-logout-btn" class="btn btn-outline-light btn-sm" style="width: 100%;">
-          Log Out
-        </button>
-      </div>
-    </aside>
+    <nav class="main-nav admin-nav" aria-label="Admin navigation">
+      <button type="button" class="nav-link sidebar-btn active" data-tab="activities">Factory Activities</button>
+      <button type="button" class="nav-link sidebar-btn" data-tab="orders">Manage Orders</button>
+      <button type="button" class="nav-link sidebar-btn" data-tab="distributors">Distributors</button>
+      <a href="index.html" class="nav-link">Public Feed</a>
+      <button type="button" id="logout-btn" class="btn btn-outline btn-sm">Log Out</button>
+    </nav>
+  </div>
+</header>
     <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
     <!-- Main Content -->
