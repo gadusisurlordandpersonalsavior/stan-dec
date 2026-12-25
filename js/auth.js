@@ -240,29 +240,34 @@ function initSignupPage(form) {
     }
   });
 }
-import { supabase, showToast } from './supabase-config.js';
+document.addEventListener('DOMContentLoaded', () => {
+  const forgotLink = document.getElementById('forgot-password-link');
+  const emailInput = document.getElementById('login-email'); // change to match your actual email input id
 
-const forgotLink = document.getElementById('forgot-password-link');
-const emailInput = document.getElementById('login-email'); // match your email input id
-
-forgotLink?.addEventListener('click', async (e) => {
-  e.preventDefault();
-  const email = (emailInput?.value || prompt('Enter the email linked to your account:') || '').trim();
-
-  if (!email) {
-    showToast('Please enter your account email address first.', 'error');
+  if (!forgotLink) {
+    console.error('Could not find #forgot-password-link in login.html');
     return;
   }
 
-  const resetUrl = `${window.location.origin}/reset-password.html`;
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: resetUrl,
+  forgotLink.addEventListener('click', async (e) => {
+    e.preventDefault();
+    const email = (emailInput?.value || prompt('Enter the email linked to your account:') || '').trim();
+
+    if (!email) {
+      showToast('Please enter your account email address first.', 'error');
+      return;
+    }
+
+    const resetUrl = `${window.location.origin}/reset-password.html`;
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: resetUrl,
+    });
+
+    if (error) {
+      showToast('Could not send reset email: ' + error.message, 'error');
+      return;
+    }
+
+    showToast('Password reset link sent! Check your email inbox.', 'success');
   });
-
-  if (error) {
-    showToast('Could not send reset email: ' + error.message, 'error');
-    return;
-  }
-
-  showToast('Password reset link sent! Check your email inbox.', 'success');
 });
