@@ -1,0 +1,314 @@
+/* Standec responsive and interaction fixes.
+   Load AFTER css/styles.css on every HTML page. */
+
+:root {
+  --site-gutter: clamp(16px, 4vw, 48px);
+}
+
+html {
+  width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 90px;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+.container {
+  width: min(1200px, calc(100% - (var(--site-gutter) * 2)));
+}
+
+a, button, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--aqua, #00b4d8);
+  outline-offset: 3px;
+}
+
+/* Content must remain visible even if an optional animation script fails. */
+.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Keep decorative layers from intercepting taps. */
+.hero::before,
+.hero::after,
+.hero-visual::before,
+.hero-visual::after {
+  pointer-events: none;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  isolation: isolate;
+}
+
+.nav-inner {
+  position: relative;
+  min-height: 76px;
+}
+
+.menu-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  position: relative;
+  z-index: 1003;
+}
+
+@media (max-width: 768px) {
+  .nav-inner {
+    height: auto;
+    min-height: 68px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    min-width: 0;
+    font-size: clamp(1rem, 4vw, 1.2rem);
+  }
+
+  .brand span {
+    min-width: 0;
+  }
+
+  .menu-toggle {
+    display: inline-flex !important;
+    flex: 0 0 44px;
+    margin-left: auto;
+  }
+
+  .nav-links,
+  .nav-actions {
+    display: none !important;
+  }
+
+  .navbar.open .nav-links {
+    display: flex !important;
+    position: static;
+    flex: 0 0 100%;
+    order: 3;
+    width: 100%;
+    max-height: min(55vh, 420px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0 12px;
+    margin: 0;
+    list-style: none;
+    background: #fff;
+    border-top: 1px solid var(--border, #dce9f5);
+    box-shadow: none;
+    z-index: auto;
+  }
+
+  .navbar.open .nav-links li,
+  .navbar.open .nav-links a {
+    width: 100%;
+  }
+
+  .navbar.open .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 10px 4px;
+  }
+
+  .navbar.open .nav-links a.active::after {
+    display: none;
+  }
+
+  .navbar.open .nav-actions {
+    display: flex !important;
+    position: static;
+    flex: 0 0 100%;
+    order: 4;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 0 0 16px;
+    margin: 0;
+    background: #fff;
+    border-top: 0;
+    box-shadow: none;
+    z-index: auto;
+  }
+
+  .navbar.open .nav-actions .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .hero {
+    padding: 56px 0 64px;
+  }
+
+  .hero-grid,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .hero-grid {
+    gap: 32px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-visual img {
+    height: clamp(220px, 65vw, 380px);
+  }
+
+  .hero-floating-card {
+    position: static;
+    margin: 14px 0 0;
+    max-width: 100%;
+  }
+
+  .hero-actions,
+  .cta-band > div:last-child {
+    width: 100%;
+  }
+
+  .hero-actions .btn,
+  .cta-band .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .hero-stats {
+    gap: 18px;
+  }
+
+  .cta-band {
+    padding: 30px 22px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-banner {
+    padding: 44px 0;
+  }
+
+  section {
+    padding: 52px 0;
+  }
+
+  .card,
+  .product-card,
+  .activity-card {
+    min-width: 0;
+  }
+
+  .form-control {
+    min-height: 46px;
+    font-size: 16px; /* prevents iOS input zoom */
+  }
+
+  .footer-grid {
+    gap: 28px;
+  }
+
+  .toast-container {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+  }
+
+  .hero-badge {
+    font-size: .72rem;
+    white-space: normal;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activity-meta {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .fp-modal-card {
+    padding: 24px 18px 20px;
+  }
+
+  .fp-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .fp-modal-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1050px) {
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-links a {
+    font-size: .88rem;
+  }
+
+  .nav-actions .btn {
+    padding-inline: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
