@@ -240,7 +240,6 @@ function initSignupPage(form) {
     }
   });
 }
-import { supabase, showToast } from './supabase-config.js';
 
 // Your existing login form logic can stay here or inside DOMContentLoaded
 
