@@ -84,7 +84,44 @@
       </div>
     </div>
   </main>
+<!-- Forgot Password Modal -->
+<div id="forgot-modal" class="fp-modal-overlay" aria-hidden="true">
+  <div class="fp-modal-card" role="dialog" aria-modal="true" aria-labelledby="fp-modal-title">
+    <button type="button" class="fp-modal-close" id="fp-close-btn" aria-label="Close modal">&times;</button>
 
+    <div class="fp-modal-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+    </div>
+
+    <h3 id="fp-modal-title" class="fp-modal-title">Reset your password</h3>
+    <p class="fp-modal-subtitle">
+      Enter the email linked to your account and we’ll send you a secure reset link.
+    </p>
+
+    <form id="fp-reset-form">
+      <div class="form-group">
+        <label class="form-label" for="fp-email-input">Email address</label>
+        <input
+          type="email"
+          id="fp-email-input"
+          class="form-control"
+          placeholder="you@example.com"
+          required
+        />
+      </div>
+
+      <p id="fp-status-msg" class="fp-status-msg"></p>
+
+      <div class="fp-modal-actions">
+        <button type="button" class="btn btn-outline" id="fp-cancel-btn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="fp-submit-btn">Send Reset Link</button>
+      </div>
+    </form>
+  </div>
+</div>
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/auth.js"></script>
 </body>
