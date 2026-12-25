@@ -335,10 +335,10 @@ function initActivityForm() {
     if (error) {
       showToast('Failed to save activity: ' + error.message, 'error');
       return;
-    });
+    }
 
     // Add any post-save reset/refresh logic you already have here
-  }
+  });
 
 
 async function deleteActivity(id) {
