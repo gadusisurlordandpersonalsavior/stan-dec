@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distributor Registration | Standec Water Abuja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">💧</div>
+        <span>Standec Water <small>Abuja Plant</small></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      </div>
+      <button type="button" class="menu-toggle" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-visual">
+      <span class="hero-badge" style="width: fit-content;">Wholesale Partnership</span>
+      <h1>Become a Standec Distributor in Abuja</h1>
+      <p>
+        Register your supermarket, depot, pharmacy, lounge, or office to order directly from our
+        Idu Industrial Layout plant with scheduled dispatch across Abuja.
+      </p>
+      <ul class="auth-perks">
+        <li>✓ Fast account setup linked with Supabase Auth</li>
+        <li>✓ Wholesale pricing across all 5 water product lines</li>
+        <li>✓ Dedicated delivery scheduling for your Abuja district</li>
+      </ul>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-card" style="max-width: 520px;">
+        <h2>Distributor Sign Up</h2>
+        <p class="subtitle">Create your wholesale account to start placing bulk water orders.</p>
+
+        <div id="auth-alert" class="auth-alert"></div>
+
+        <form id="signup-form">
+          <div class="form-group">
+            <label class="form-label" for="business_name">Business / Depot Name *</label>
+            <input type="text" id="business_name" name="business_name" class="form-control" required placeholder="e.g. Gwarinpa Fresh Mart Ltd" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="contact_name">Contact Full Name *</label>
+              <input type="text" id="contact_name" name="contact_name" class="form-control" required placeholder="e.g. Chinedu Okafor" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" class="form-control" required placeholder="+234 803 000 0000" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="delivery_address">Abuja Delivery Area / Address *</label>
+            <input type="text" id="delivery_address" name="delivery_address" class="form-control" required placeholder="e.g. Plot 22, 3rd Avenue, Gwarinpa, Abuja" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address *</label>
+            <input type="email" id="email" name="email" class="form-control" required placeholder="orders@yourbusiness.com" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password (min. 6 characters) *</label>
+            <input type="password" id="password" name="password" class="form-control" minlength="6" required placeholder="Create a strong password" />
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">Create Distributor Account</button>
+        </form>
+
+        <p class="auth-footer-link">
+          Already registered? <a href="login.html">Sign In Here</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

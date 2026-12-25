@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distributor Portal - Standec Drinking Water Factory</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="dashboard-sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <a href="index.html" class="brand-logo" style="color: #fff;">
+            <span class="brand-mark" style="background: rgba(255,255,255,0.16);">S</span>
+            <span>Standec Water</span>
+          </a>
+          <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 6px;">Distributor Portal</p>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button type="button" class="sidebar-btn active" data-tab="overview">
+            <span>Dashboard Overview</span>
+          </button>
+          <button type="button" class="sidebar-btn" data-tab="place-order">
+            <span>Place Bulk Order</span>
+          </button>
+          <button type="button" class="sidebar-btn" data-tab="my-orders">
+            <span>My Orders &amp; Invoices</span>
+          </button>
+          <button type="button" class="sidebar-btn" data-tab="profile">
+            <span>Business Profile</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div style="font-size: 0.85rem; margin-bottom: 10px;">
+          Signed in as:<br />
+          <strong id="dist-sidebar-name">Loading...</strong>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="dist-logout-btn" style="width: 100%; color: #fff; background: transparent; border-color: rgba(255,255,255,0.35);">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button type="button" class="mobile-menu-btn" id="mobile-sidebar-btn" aria-label="Toggle menu">&#9776;</button>
+          <h1 id="dist-business-heading" style="font-size: 1.35rem; margin: 0;">Abuja Distributor</h1>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <a href="products.html" class="btn btn-outline btn-sm">Price List</a>
+          <a href="activities.html" class="btn btn-outline btn-sm">Factory Updates</a>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+        <!-- Overview Tab -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Orders</div>
+              <div class="kpi-value" id="dist-kpi-orders">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Active / In Progress</div>
+              <div class="kpi-value" id="dist-kpi-active">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Order Volume</div>
+              <div class="kpi-value" id="dist-kpi-spent">&#8358;0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size: 1.15rem; margin: 0 0 8px;">Quick Bulk Ordering &amp; Bank Transfer</h2>
+            <p style="color: var(--text-muted); margin: 0 0 16px;">
+              Order Standec table water packs, sachet water bundles, or refillable dispensers for delivery across Abuja, FCT.
+              Once you submit an order, a confirmation email with payment details is sent to your registered email address.
+            </p>
+            <div style="padding: 12px 14px; border-radius: 8px; background: #F4FAFF; border: 1px solid #DCE9F5; margin-bottom: 16px; font-size: 0.9rem;">
+              <strong>Designated Payment Account:</strong> Opay &mdash; Valentina Dike &mdash; <strong>9139988136</strong>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="document.querySelector('.sidebar-btn[data-tab=&quot;place-order&quot;]')?.click()">
+              Start a Bulk Order
+            </button>
+          </div>
+        </section>
+
+        <!-- Place Order Tab -->
+        <section class="tab-panel" id="tab-place-order">
+          <div class="order-grid">
+            <div class="card">
+              <h2 style="font-size: 1.15rem; margin: 0 0 14px;">Select Water Products</h2>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Unit Price</th>
+                      <th>Stock</th>
+                      <th>Quantity</th>
+                      <th>Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody id="order-products-tbody">
+                    <tr><td colspan="5">Loading products...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 style="font-size: 1.15rem; margin: 0 0 14px;">Order Summary</h2>
+              <div id="cart-items-list">
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">No water packs added yet.</p>
+              </div>
+
+              <div class="form-group" style="margin-top: 16px;">
+                <label class="form-label" for="order-delivery-note">Delivery Note (Optional)</label>
+                <input
+                  type="text"
+                  id="order-delivery-note"
+                  class="form-control"
+                  placeholder="e.g. Call on arrival at Wuse II gate"
+                />
+              </div>
+
+              <div id="cart-payment-details" style="margin-top: 14px; padding: 12px; border-radius: 8px; background: #F4FAFF; border: 1px solid #DCE9F5; font-size: 0.9rem;">
+                <strong>Bank Transfer Payment Details</strong>
+                <div style="margin-top: 6px; line-height: 1.55;">
+                  <div><strong>Bank Name:</strong> Opay</div>
+                  <div><strong>Account Name:</strong> Valentina Dike</div>
+                  <div><strong>Account Number:</strong> 9139988136</div>
+                </div>
+                <small style="display: block; margin-top: 6px; color: var(--text-muted);">
+                  Transfer the exact order total and use your Order ID as the payment reference.
+                </small>
+                <a
+                  id="checkout-whatsapp-confirm-btn"
+                  href="https://wa.me/2348028602863?text=Hello%20Standec%20Water%2C%20I%20want%20to%20confirm%20my%20Opay%20transfer%20to%20Valentina%20Dike%20(9139988136)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm"
+                  style="margin-top: 10px; background: #16A34A; color: #fff;"
+                >
+                  Confirm Payment on WhatsApp
+                </a>
+              </div>
+
+              <div class="cart-total-row">
+                <span>Total Amount</span>
+                <span id="cart-total-amount">&#8358;0</span>
+              </div>
+
+              <button type="button" class="btn btn-primary" id="place-order-btn" style="width: 100%; margin-top: 16px;" disabled>
+                Submit Order
+              </button>
+
+              <div id="last-order-whatsapp-box" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #F0FDF4; border: 1px solid #BBF7D0; font-size: 0.88rem;">
+                <div id="last-order-whatsapp-text" style="margin-bottom: 8px; color: #166534;"></div>
+                <a
+                  id="last-order-whatsapp-link"
+                  href="https://wa.me/2348028602863"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                  style="background: #16A34A; border-color: #16A34A;"
+                >
+                  Confirm Payment on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- My Orders Tab -->
+        <section class="tab-panel" id="tab-my-orders">
+          <div class="card">
+            <h2 style="font-size: 1.15rem; margin: 0 0 14px;">My Order History</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Invoice</th>
+                  </tr>
+                </thead>
+                <tbody id="my-orders-tbody">
+                  <tr><td colspan="6">Loading orders...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile Tab -->
+        <section class="tab-panel" id="tab-profile">
+          <div class="card" style="max-width: 640px;">
+            <h2 style="font-size: 1.15rem; margin: 0 0 14px;">Distributor Business Profile</h2>
+            <form id="dist-profile-form">
+              <div class="form-group">
+                <label class="form-label" for="dist-business-name">Business / Depot Name</label>
+                <input type="text" id="dist-business-name" name="business_name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dist-contact-name">Contact Person</label>
+                <input type="text" id="dist-contact-name" name="contact_name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dist-phone">Phone Number</label>
+                <input type="tel" id="dist-phone" name="phone" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dist-delivery-address">Default Delivery Address (Abuja, FCT)</label>
+                <input type="text" id="dist-delivery-address" name="delivery_address" class="form-control" required />
+              </div>
+              <button type="submit" class="btn btn-primary">Update Profile</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/distributor.js"></script>
+</body>
+</html>

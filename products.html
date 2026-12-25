@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Products &amp; Pricing (₦) | Standec Water Abuja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">💧</div>
+        <span>Standec Water <small>Abuja Plant</small></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Become a Distributor</a>
+      </div>
+      <button type="button" class="menu-toggle" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="section-eyebrow" style="background: rgba(255,255,255,0.16); color: var(--white);">Product Catalog</span>
+      <h1>Purified Water Packs &amp; Pricing (₦)</h1>
+      <p>
+        Transparent Naira (₦) pricing direct from Standec Drinking Water Factory in Abuja.
+        Registered distributors can place bulk orders directly inside the Distributor Portal.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Available Lines</span>
+        <h2 class="section-title" style="margin-bottom: 6px;">Sachets, Bottled Table Water &amp; 19L Jars</h2>
+        <p class="section-subtitle">Live catalog synced with our Supabase inventory database.</p>
+      </div>
+
+      <div id="products-catalog-grid" class="grid-3">
+        <div class="loading-state" style="grid-column: 1 / -1;">
+          <div class="spinner"></div>
+          <p>Loading water products...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" style="color: var(--white); margin-bottom: 14px;">
+            <div class="brand-mark">💧</div>
+            <span>Standec Water <small>Abuja Plant</small></span>
+          </a>
+          <p style="font-size: 0.9rem;">Purified drinking water production and distribution across Abuja, Nigeria.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Products &amp; Pricing</a></li>
+            <li><a href="activities.html">Factory Activities</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Distributor Sign Up</a></li>
+            <li><a href="distributor-dashboard.html">Distributor Dashboard</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Abuja Factory</h4>
+          <ul>
+            <li>Plot 14 Idu Industrial Layout, Abuja, FCT</li>
+            <li>+234 (0) 809 555 0192</li>
+            <li>hello@standecwater.com.ng</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Standec Drinking Water Factory. All rights reserved.</span>
+        <span>Abuja, Nigeria</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

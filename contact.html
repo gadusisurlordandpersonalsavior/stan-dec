@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Standec Drinking Water Factory Abuja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">💧</div>
+        <span>Standec Water <small>Abuja Plant</small></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Become a Distributor</a>
+      </div>
+      <button type="button" class="menu-toggle" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <span class="section-eyebrow" style="background: rgba(255,255,255,0.16); color: var(--white);">Get In Touch</span>
+      <h1>Contact Standec Water Abuja</h1>
+      <p>
+        Have questions about wholesale distribution, corporate supply, event water packs, or plant visits in Abuja?
+        Send us a message directly below.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="grid-2" style="align-items: start;">
+        <!-- Contact Form -->
+        <div class="card">
+          <h2 style="color: var(--navy); margin-bottom: 6px;">Send a Message</h2>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px;">
+            Messages are saved directly to our Supabase inquiries log.
+          </p>
+
+          <div id="contact-status" class="auth-alert"></div>
+
+          <form id="contact-form">
+            <div class="form-group">
+              <label class="form-label" for="full_name">Full Name *</label>
+              <input type="text" id="full_name" name="full_name" class="form-control" required placeholder="e.g. Amina Bello" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address *</label>
+                <input type="email" id="email" name="email" class="form-control" required placeholder="amina@example.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone Number (NG)</label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="+234 803 000 0000" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="subject">Subject *</label>
+              <input type="text" id="subject" name="subject" class="form-control" required placeholder="e.g. Bulk Distributor Inquiry - Wuse II" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Message *</label>
+              <textarea id="message" name="message" class="form-control" required placeholder="Tell us how we can assist you..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Abuja Factory Details -->
+        <div style="display: grid; gap: 20px;">
+          <div class="card">
+            <div class="feature-icon">📍</div>
+            <h3>Abuja Factory Location</h3>
+            <p>Plot 14, Idu Industrial Layout, Federal Capital Territory (FCT), Abuja, Nigeria.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">📞</div>
+            <h3>Phone &amp; Email</h3>
+            <p>
+              <strong>Dispatch &amp; Sales:</strong> +234 (0) 809 555 0192<br />
+              <strong>Customer Care:</strong> +234 (0) 812 555 0148<br />
+              <strong>Email:</strong> hello@standecwater.com.ng
+            </p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">🕒</div>
+            <h3>Business Hours</h3>
+            <p>
+              <strong>Monday – Saturday:</strong> 6:00 AM – 6:00 PM<br />
+              <strong>Sunday:</strong> Closed (Emergency bulk scheduling by prior arrangement)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" style="color: var(--white); margin-bottom: 14px;">
+            <div class="brand-mark">💧</div>
+            <span>Standec Water <small>Abuja Plant</small></span>
+          </a>
+          <p style="font-size: 0.9rem;">Purified drinking water production and distribution across Abuja, Nigeria.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Products &amp; Pricing</a></li>
+            <li><a href="activities.html">Factory Activities</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Distributor Sign Up</a></li>
+            <li><a href="distributor-dashboard.html">Distributor Dashboard</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Abuja Factory</h4>
+          <ul>
+            <li>Plot 14 Idu Industrial Layout, Abuja, FCT</li>
+            <li>+234 (0) 809 555 0192</li>
+            <li>hello@standecwater.com.ng</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Standec Drinking Water Factory. All rights reserved.</span>
+        <span>Abuja, Nigeria</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

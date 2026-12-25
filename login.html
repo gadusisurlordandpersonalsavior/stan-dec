@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Standec Drinking Water Factory Abuja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">💧</div>
+        <span>Standec Water <small>Abuja Plant</small></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="activities.html">Activities</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="signup.html" class="btn btn-primary btn-sm">Become a Distributor</a>
+      </div>
+      <button type="button" class="menu-toggle" aria-label="Toggle Menu">☰</button>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-visual">
+      <span class="hero-badge" style="width: fit-content;">Standec Water Portal</span>
+      <h1>Abuja Distribution &amp; Operations Hub</h1>
+      <p>
+        Sign in to place bulk water orders with automatic Naira (₦) calculations, track delivery status,
+        or manage daily Abuja factory activities and orders.
+      </p>
+      <ul class="auth-perks">
+        <li>✓ Real-time order tracking from Pending to Delivered</li>
+        <li>✓ Direct wholesale pricing for sachet, bottled &amp; 19L refills</li>
+        <li>✓ Role-protected Admin &amp; Distributor dashboards</li>
+      </ul>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p class="subtitle" id="selected-role-hint">
+          Distributor sign-in: accesses bulk ordering &amp; Abuja delivery tracking.
+        </p>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-role="distributor">Distributor</button>
+          <button type="button" class="auth-tab" data-role="admin">Admin</button>
+        </div>
+
+        <div id="auth-alert" class="auth-alert"></div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" name="email" class="form-control" required placeholder="you@business.com" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required placeholder="Enter your password" />
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">Sign In</button>
+        </form>
+
+        <p class="auth-footer-link">
+          New Abuja distributor? <a href="signup.html">Create a Distributor Account</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
