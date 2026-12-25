@@ -786,3 +786,109 @@ textarea.form-control {
   .hero-floating-card { position: static; margin-top: 16px; }
   section { padding: 60px 0; }
 }
+.fp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 37, 69, 0.55);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1200;
+}
+
+.fp-modal-overlay.open {
+  display: flex;
+  animation: fpFadeIn 0.2s ease;
+}
+
+.fp-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: #FFFFFF;
+  border: 1px solid #DCE9F5;
+  border-radius: 16px;
+  padding: 28px 26px 24px;
+  box-shadow: 0 20px 50px rgba(11, 37, 69, 0.2);
+  animation: fpSlideUp 0.22s ease;
+}
+
+.fp-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #5B6B82;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fp-modal-close:hover {
+  background: #F4F8FB;
+  color: #0B2545;
+}
+
+.fp-modal-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #E0F2FE;
+  color: #0077B6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.fp-modal-title {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  color: #0B2545;
+}
+
+.fp-modal-subtitle {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: #5B6B82;
+  line-height: 1.45;
+}
+
+.fp-status-msg {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  min-height: 1.2em;
+}
+
+.fp-status-msg.error {
+  color: #991B1B;
+}
+
+.fp-status-msg.success {
+  color: #166534;
+}
+
+.fp-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@keyframes fpFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fpSlideUp {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
