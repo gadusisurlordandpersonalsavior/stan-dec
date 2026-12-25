@@ -1,3 +1,4 @@
+
 // ============================================================================
 // STANDEC DRINKING WATER FACTORY - AUTHENTICATION & ROUTE GUARDS (auth.js)
 // ============================================================================
@@ -204,7 +205,6 @@ function initSignupPage(form) {
     e.preventDefault();
     alertBox.className = 'auth-alert';
     alertBox.textContent = '';
-
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
     btn.textContent = 'Creating Account...';
@@ -218,7 +218,6 @@ function initSignupPage(form) {
         email: form.email.value.trim(),
         password: form.password.value,
       };
-
       const data = await signUpDistributor(payload);
       showToast('Distributor account created!', 'success');
 
@@ -245,7 +244,7 @@ function initSignupPage(form) {
 
 document.addEventListener('DOMContentLoaded', () => {
   const forgotLink = document.getElementById('forgot-password-link');
-  const loginEmailInput = document.getElementById('login-email'); // match your login email input ID
+  const loginEmailInput = document.getElementById('login-email');
 
   const modal = document.getElementById('forgot-modal');
   const closeBtn = document.getElementById('fp-close-btn');
@@ -304,7 +303,12 @@ document.addEventListener('DOMContentLoaded', () => {
     statusMsg.textContent = '';
     statusMsg.className = 'fp-status-msg';
 
-    const resetUrl = `${window.location.origin}/reset-password.html`;
+    // Preserve the GitHub Pages project path (/stan-dec/)
+    const resetUrl = new URL(
+      'reset-password.html',
+      window.location.href
+    ).href;
+
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: resetUrl,
     });
@@ -320,6 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     statusMsg.className = 'fp-status-msg success';
     statusMsg.textContent = 'Reset link sent! Check your email inbox.';
+
     if (typeof showToast === 'function') {
       showToast('Password reset link sent! Check your email inbox.', 'success');
     }
