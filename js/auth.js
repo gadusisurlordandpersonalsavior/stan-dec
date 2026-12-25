@@ -245,7 +245,7 @@ function initSignupPage(form) {
 
 document.addEventListener('DOMContentLoaded', () => {
   const forgotLink = document.getElementById('forgot-password-link');
-  const loginEmailInput = document.getElementById('login-email'); // match your login form's email input ID
+  const loginEmailInput = document.getElementById('login-email'); // match your login email input ID
 
   const modal = document.getElementById('forgot-modal');
   const closeBtn = document.getElementById('fp-close-btn');
@@ -320,7 +320,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     statusMsg.className = 'fp-status-msg success';
     statusMsg.textContent = 'Reset link sent! Check your email inbox.';
-    showToast('Password reset link sent! Check your email inbox.', 'success');
+    if (typeof showToast === 'function') {
+      showToast('Password reset link sent! Check your email inbox.', 'success');
+    }
 
     setTimeout(() => {
       closeModal();
