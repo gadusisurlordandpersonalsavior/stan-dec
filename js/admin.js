@@ -302,16 +302,22 @@ function initActivityForm() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const submitBtn = form.querySelector('button[type="submit"]');
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Saving...';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving...';
+    }
 
-    const existingId = form.activity_id.value.trim();
+    const existingId = (form.activity_id?.value || '').trim();
+    const description = (form.description?.value || '').trim();
+    const activityDate = form.activity_date?.value || null;
+
     const payload = {
-      title: form.title.value.trim(),
-      category: form.category.value,
-      image_url: form.image_url.value.trim() || null,
-      summary: form.summary.value.trim(),
-      body: form.body.value.trim(),
+      title: (form.title?.value || '').trim(),
+      category: form.category?.value || 'Production',
+      image_url: (form.image_url?.value || '').trim() || null,
+      summary: description,
+      body: description,
+      activity_date: activityDate,
       author_id: currentAdmin.id,
     };
 
@@ -321,13 +327,18 @@ function initActivityForm() {
 
     const { error } = await query;
 
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Publish Activity';
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Publish Activity';
+    }
 
     if (error) {
       showToast('Failed to save activity: ' + error.message, 'error');
       return;
     }
+
+    // Add any post-save reset/refresh logic you already have here
+  });
 
     showToast(existingId ? 'Activity updated!' : 'Activity published!', 'success');
     resetActivityForm();
