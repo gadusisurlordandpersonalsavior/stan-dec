@@ -240,34 +240,91 @@ function initSignupPage(form) {
     }
   });
 }
+import { supabase, showToast } from './supabase-config.js';
+
+// Your existing login form logic can stay here or inside DOMContentLoaded
+
 document.addEventListener('DOMContentLoaded', () => {
   const forgotLink = document.getElementById('forgot-password-link');
-  const emailInput = document.getElementById('login-email'); // change to match your actual email input id
+  const loginEmailInput = document.getElementById('login-email'); // match your login form's email input ID
 
-  if (!forgotLink) {
-    console.error('Could not find #forgot-password-link in login.html');
-    return;
-  }
+  const modal = document.getElementById('forgot-modal');
+  const closeBtn = document.getElementById('fp-close-btn');
+  const cancelBtn = document.getElementById('fp-cancel-btn');
+  const form = document.getElementById('fp-reset-form');
+  const fpEmailInput = document.getElementById('fp-email-input');
+  const statusMsg = document.getElementById('fp-status-msg');
+  const submitBtn = document.getElementById('fp-submit-btn');
 
-  forgotLink.addEventListener('click', async (e) => {
+  if (!forgotLink || !modal || !form) return;
+
+  const openModal = () => {
+    statusMsg.textContent = '';
+    statusMsg.className = 'fp-status-msg';
+    fpEmailInput.value = loginEmailInput?.value?.trim() || '';
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    setTimeout(() => fpEmailInput?.focus(), 50);
+  };
+
+  const closeModal = () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  };
+
+  forgotLink.addEventListener('click', (e) => {
     e.preventDefault();
-    const email = (emailInput?.value || prompt('Enter the email linked to your account:') || '').trim();
+    openModal();
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  cancelBtn?.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) {
+      closeModal();
+    }
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = fpEmailInput.value.trim();
 
     if (!email) {
-      showToast('Please enter your account email address first.', 'error');
+      statusMsg.className = 'fp-status-msg error';
+      statusMsg.textContent = 'Please enter a valid email address.';
       return;
     }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    statusMsg.textContent = '';
+    statusMsg.className = 'fp-status-msg';
 
     const resetUrl = `${window.location.origin}/reset-password.html`;
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: resetUrl,
     });
 
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Reset Link';
+
     if (error) {
-      showToast('Could not send reset email: ' + error.message, 'error');
+      statusMsg.className = 'fp-status-msg error';
+      statusMsg.textContent = 'Could not send reset email: ' + error.message;
       return;
     }
 
+    statusMsg.className = 'fp-status-msg success';
+    statusMsg.textContent = 'Reset link sent! Check your email inbox.';
     showToast('Password reset link sent! Check your email inbox.', 'success');
+
+    setTimeout(() => {
+      closeModal();
+    }, 1800);
   });
 });
