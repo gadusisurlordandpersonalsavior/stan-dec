@@ -335,17 +335,11 @@ function initActivityForm() {
     if (error) {
       showToast('Failed to save activity: ' + error.message, 'error');
       return;
-    }
+    });
 
     // Add any post-save reset/refresh logic you already have here
   }
 
-    showToast(existingId ? 'Activity updated!' : 'Activity published!', 'success');
-    resetActivityForm();
-    await loadAdminActivities();
-    updateKpis();
-  });
-}
 
 async function deleteActivity(id) {
   if (!confirm('Delete this factory activity post?')) return;
