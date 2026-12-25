@@ -541,10 +541,14 @@ async function loadDistributors() {
   const tbody = document.getElementById('distributors-tbody');
   if (!tbody) return;
 
-  const { data, error } = await supabase
+  let { data, error } = await supabase
     .from('profiles')
     .select('*')
     .order('created_at', { ascending: false });
+
+  if (error && /created_at/i.test(error.message)) {
+    ({ data, error } = await supabase.from('profiles').select('*'));
+  }
 
   if (error) {
     tbody.innerHTML = `<tr><td colspan="5">Error loading accounts: ${escapeHtml(error.message)}</td></tr>`;
@@ -564,7 +568,7 @@ async function loadDistributors() {
         <td>${escapeHtml(p.contact_name || '—')}</td>
         <td>${escapeHtml(p.phone || '—')}</td>
         <td>${escapeHtml(p.delivery_address || '—')}</td>
-        <td><span class="badge ${p.role === 'admin' ? 'badge-success' : 'badge-info'}">${escapeHtml(p.role)}</span></td>
+        <td><span class="badge ${p.role === 'admin' ? 'badge-success' : 'badge-info'}">${escapeHtml(p.role || 'distributor')}</span></td>
       </tr>
     `)
     .join('');
